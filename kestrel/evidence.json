@@ -1,0 +1,48 @@
+{
+ "holdout": "train Apr25-Mar26, test Apr-Jun26 (time split)",
+ "n": 2126,
+ "base_rate": 0.11523988711194733,
+ "auc": 0.7499593138690883,
+ "avg_precision": 0.36438876508291607,
+ "accuracy_at_0.5": 0.8932267168391346,
+ "accuracy_predict_none": 0.8847601128880527,
+ "policies": [
+  {
+   "threshold": 0.08,
+   "called": 911,
+   "precision": 0.19758507135016465,
+   "recall": 0.7346938775510204,
+   "net_rs_per_quarter": 31455.0
+  },
+  {
+   "threshold": 0.112,
+   "called": 681,
+   "precision": 0.2290748898678414,
+   "recall": 0.636734693877551,
+   "net_rs_per_quarter": 32145.0
+  },
+  {
+   "threshold": 0.15,
+   "called": 495,
+   "precision": 0.2767676767676768,
+   "recall": 0.5591836734693878,
+   "net_rs_per_quarter": 32867.5
+  },
+  {
+   "threshold": 0.2,
+   "called": 360,
+   "precision": 0.3194444444444444,
+   "recall": 0.46938775510204084,
+   "net_rs_per_quarter": 30087.5
+  },
+  {
+   "threshold": 0.3,
+   "called": 174,
+   "precision": 0.4367816091954023,
+   "recall": 0.31020408163265306,
+   "net_rs_per_quarter": 22760.0
+  }
+ ],
+ "call_everyone_net_rs": 2942.5,
+ "test_mean_score": 0.10299405789185638
+}
