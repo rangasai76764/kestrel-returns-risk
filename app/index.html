@@ -5,12 +5,12 @@ button{margin-top:1em;padding:8px 16px}#r{margin-top:1.5em;padding:1em;border-ra
 <script>
 const F={order_placed_at:"2026-07-01 10:00",customer_id:"KC105196",sku:"KH-RV-01",sales_channel:["web","app","marketplace","partner_outlet"],payment_mode:["cod","prepaid_upi","prepaid_card","emi"],
 discount_pct:25,qty:1,promised_delivery_days:7,delivery_pincode:"440378",is_gift:["N","Y"],customer_prior_orders:3,customer_prior_returns:1,shield_member:["N","Y"]};
-const f=document.getElementById('f');for(const k in F){const v=F[k];f.innerHTML+=`<label>${k}</label>`+(Array.isArray(v)?`<select id=${k}>${v.map(o=>`<option>${o}`)}</select>`:`<input id=${k} value="${v}">`)}
+const f=document.getElementById('f');for(const k in F){const v=F[k];f.innerHTML+=`<label>${k}</label>`+(Array.isArray(v)?`<select id=${k}>${v.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id=${k} value="${v}">`)}
 async function go(){const rec={};for(const k in F)rec[k]=document.getElementById(k).value;
 ["discount_pct","qty","promised_delivery_days","customer_prior_orders","customer_prior_returns"].forEach(k=>rec[k]=+rec[k]);
 const r=document.getElementById('r');r.style.display='block';
 try{const res=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});const j=await res.json();
 if(!res.ok){r.className='';r.textContent='Problem: '+(j.detail||res.status);return}
 r.className=j.action.startsWith('Call')?'hi':'lo';r.innerHTML=`<b>${j.action}</b><br>Return probability: ${(j.return_probability*100).toFixed(1)}%<ul>${j.reasons.map(x=>`<li>${x}`).join('')}</ul><small>${j.note}</small>`}
-catch(e){r.className='';r.textContent='Could not reach the service.'}}
+catch(e){r.className='';r.textContent='Service error: '+e}}
 </script>

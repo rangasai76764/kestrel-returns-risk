@@ -19,13 +19,20 @@ def score_frame(df):
     return M.predict_proba(df[FEATS])[:, 1]
 
 def prep(rec):
+    rec = dict(rec)
     for k in ("customer_id","sku","order_placed_at"):
         if not rec.get(k): raise HTTPException(422, f"missing field: {k}")
     if rec["sku"] not in set(PR.sku): raise HTTPException(422, f"unknown sku {rec['sku']}")
+    sm = rec.pop("shield_member", None)          # customer-table fields must not clash with the merge
+    for k in ("city","state","signup_date","family","model_name","list_price_inr","warranty_months","launch_date"): rec.pop(k, None)
     d = pd.DataFrame([{**{"qty":1,"discount_pct":0,"is_gift":"N","customer_prior_orders":0,"customer_prior_returns":0,
         "promised_delivery_days":5,"delivery_pincode":"000000","sales_channel":"web","payment_mode":"prepaid_upi"}, **rec}])
-    cust = CU if rec["customer_id"] in set(CU.customer_id) else pd.concat([CU, pd.DataFrame([{"customer_id":rec["customer_id"],"city":"NA","state":"NA",
-        "signup_date":rec["order_placed_at"][:10],"shield_member":rec.get("shield_member","N")}])])
+    if rec["customer_id"] in set(CU.customer_id):
+        cust = CU[CU.customer_id == rec["customer_id"]].copy()
+        if sm in ("Y","N"): cust["shield_member"] = sm
+    else:
+        cust = pd.DataFrame([{"customer_id":rec["customer_id"],"city":"NA","state":"NA",
+            "signup_date":rec["order_placed_at"][:10],"shield_member":sm if sm in ("Y","N") else "N"}])
     if "order_value_inr" not in d: d["order_value_inr"] = np.nan
     d = build(d, cust, PR)
     if np.isnan(d.net_value.iloc[0]):
