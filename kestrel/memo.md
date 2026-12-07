@@ -1,5 +1,5 @@
 # Memo: Returns model — what to do next week
-To: Ritu Deshpande · From: [your name]
+To: Ritu Deshpande · From: [Ranga Sri Venkata Sai Gogineni]
 
 **The decision.** Don't hold risky orders. Phone them before dispatch instead, and only the riskiest quarter of orders.
 
